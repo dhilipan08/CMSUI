@@ -1,0 +1,31 @@
+<div class="container">
+  <h1>Verify Your Account</h1>
+  <p>Enter the 6-digit code sent to your email</p>
+
+  <form (ngSubmit)="onSubmit()">
+    <div class="otp-input">
+      <input
+        type="text"
+        maxlength="6"
+        [(ngModel)]="otp"
+        name="otp"
+        placeholder="Enter 6-digit code"
+        required
+      />
+    </div>
+
+    <div *ngIf="errorMessage" class="message">
+      {{ errorMessage }}
+    </div>
+
+    <div class="timer">
+      <p>Time remaining: {{ formatTime(timeLeft) }}</p>
+      <a *ngIf="timeLeft === 0" (click)="resendOtp()">Resend OTP</a>
+    </div>
+
+    <button type="submit" [disabled]="isLoading">
+      {{ isLoading ? 'Verifying...' : 'Verify Code' }}
+    </button>
+  </form>
+</div>
+
